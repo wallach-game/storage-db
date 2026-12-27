@@ -1,0 +1,8 @@
+# send only the sources to the Docker daemon (never app/ with the real database and keys)
+*
+!src/
+**/bin/
+**/obj/
+**/*.db
+**/*.db-*
+**/*.pfx

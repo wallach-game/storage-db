@@ -1,0 +1,13 @@
+services:
+  storage-db:
+    build: .
+    image: storage-db:latest
+    # Host networking (Linux hosts): the app puts the machine's LAN addresses into its
+    # HTTPS certificate and QR codes, and allows /mcp only from localhost.
+    network_mode: host
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+volumes:
+  data:
